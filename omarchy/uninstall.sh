@@ -14,3 +14,16 @@ rm -f "$HOME/.config/omarchy/hooks/theme-set.d/caelestia-sync.sh"
 rm -f "$HOME/.local/bin/caelestia-shell"
 
 echo "==> Done. omarchy-shell will be used again after restarting the session."
+
+# Remove the Caelestia keybindings block
+BINDINGS="$HOME/.config/hypr/bindings.lua"
+if [ -f "$BINDINGS" ]; then
+  python3 - "$BINDINGS" <<'PY'
+import sys, re
+path = sys.argv[1]
+txt = open(path).read()
+pat = re.compile(r"-- >>> caelestia \(omarchy\) >>>.*?-- <<< caelestia \(omarchy\) <<<\n?", re.S)
+txt = pat.sub("", txt)
+open(path, "w").write(txt)
+PY
+fi

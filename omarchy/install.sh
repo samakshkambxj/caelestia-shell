@@ -42,6 +42,32 @@ if [ -f "$HOME/.config/hypr/autostart.lua" ]; then
 fi
 cp -f "$OMARCHY_DIR/config/hypr/autostart.lua" "$HOME/.config/hypr/autostart.lua"
 
+# 4b. Append Caelestia keybindings (idempotent)
+echo "==> Installing Caelestia keybindings"
+BINDINGS="$HOME/.config/hypr/bindings.lua"
+touch "$BINDINGS"
+MARKER_BEGIN="-- >>> caelestia (omarchy) >>>"
+MARKER_END="-- <<< caelestia (omarchy) <<<"
+# Strip any previous block
+python3 - "$BINDINGS" "$MARKER_BEGIN" "$MARKER_END" <<'PY2'
+import sys
+path, b, e = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    txt = open(path).read()
+except FileNotFoundError:
+    txt = ""
+import re
+pat = re.compile(re.escape(b) + ".*?" + re.escape(e) + "\n?", re.S)
+txt = pat.sub("", txt)
+open(path, "w").write(txt)
+PY2
+{
+  echo ""
+  echo "$MARKER_BEGIN"
+  cat "$OMARCHY_DIR/config/hypr/bindings.caelestia.lua"
+  echo "$MARKER_END"
+} >> "$BINDINGS"
+
 # 5. Theme hook
 echo "==> Installing theme-sync hook"
 mkdir -p "$HOME/.config/omarchy/hooks/theme-set.d"

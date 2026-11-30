@@ -6,6 +6,13 @@ replacement for `omarchy-shell` on an Omarchy (Arch + Hyprland) system.
 
 ## What this is
 
+> Note: Omarchy's own menu (SUPER+SPACE `omarchy.menu`) is part of
+> `omarchy-shell` and does **not** run under Caelestia. This fork rebinds
+> SUPER+SPACE to the Caelestia launcher, SUPER+ESCAPE to the session menu,
+> and provides Caelestia's clipboard/emoji/wallpaper/theme flows. Other
+> Omarchy menu routes (system/capture/share/etc.) are not ported — use the
+> Caelestia launcher's `>` commands or the Caelestia CLI instead.
+
 - **Shell source**: the Caelestia Quickshell modules in this repository
   (bar, dashboard, notifications, OSD, lock screen, launcher, ...).
 - **Omarchy integration**: configs, hooks, keybindings, and an installer that
