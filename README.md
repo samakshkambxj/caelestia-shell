@@ -1073,3 +1073,12 @@ Finally, another thank you to all the configs I took inspiration from (only one 
 
 [dots-repo]: https://github.com/caelestia-dots/caelestia
 [discord]: https://caelestiashell.com/discord
+
+---
+
+## Omarchy fork
+
+This fork is maintained for use on [Omarchy](https://omarchy.org/) (Arch Linux + Hyprland).
+See [`omarchy/README.md`](omarchy/README.md) for installation, theming, and
+compatibility notes. The Omarchy integration layer lives entirely under
+`omarchy/` so the upstream shell sources stay mergeable.
